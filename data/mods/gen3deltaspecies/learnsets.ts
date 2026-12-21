@@ -20259,6 +20259,7 @@ export const Learnsets: import('../../../sim/dex-species').LearnsetDataTable = {
 			 
 			facade: ["3M"],
 			fireblast: ["3M"],
+			
 			flamethrower: ["3M"],
 			fly: ["3M", "3L50", "3S0"],
 			focusenergy: ["3L21"],
@@ -20298,6 +20299,16 @@ export const Learnsets: import('../../../sim/dex-species').LearnsetDataTable = {
 			{generation: 3, level: 50, moves: ["protect", "dragonbreath", "scaryface", "fly"], pokeball: "pokeball"},
 			{generation: 3, level: 50, moves: ["refresh", "dragonclaw", "dragondance", "aerialace"]},
 		],
+	},
+	salamencedeltafiresteel: {
+		learnset: {
+			firedance: ["3L55", "3E"],
+		}
+	},
+	salamencedeltawater: {
+		learnset: {
+			firedance: ["3L55", "3E"],
+		}
 	},
 	beldum: {
 		learnset: {
@@ -21123,4 +21134,60 @@ export const Learnsets: import('../../../sim/dex-species').LearnsetDataTable = {
 	deoxysspeed: {
 		eventOnly: true,
 	},
+    "mimikyu": {
+    "learnset": {
+        "astonish": ["3L1", "3S0", "3S1"],
+        "attract": ["3M"],
+        "beatup": ["3M"],
+        "bulkup": ["3M"],
+        "charm": ["3L28"],
+        "confuseray": ["3M"],
+        "curse": ["3E"],
+        "destinybond": ["3E", "3S2"],
+        "doubleteam": ["3M", "3L5"],
+        "dreameater": ["3M"],
+        "endure": ["3M"],
+        "facade": ["3M"],
+        "feintattack": ["3L23"],
+        "frustration": ["3M"],
+        "gigadrain": ["3T"],
+        "grudge": ["3E"],
+        "hiddenpower": ["3M"],
+        "hyperbeam": ["3M"],
+        "lightscreen": ["3M"],
+        "mimic": ["3L19", "3S2"],
+        "nightmare": ["3E"],
+        "nightshade": ["3M"],
+        "painsplit": ["3T", "3L50"],
+        "protect": ["3M"],
+        "psychic": ["3M"],
+        "psychup": ["3M"],
+        "raindance": ["3M"],
+        "rest": ["3M"],
+        "return": ["3M"],
+        "safeguard": ["3M"],
+        "scratch": ["3L1"],
+        "screech": ["3M"],
+        "shadowball": ["3M"],
+        "slash": ["3L32"],
+        "sleeptalk": ["3M"],
+        "snatch": ["3T", "3S2"],
+        "snore": ["3T"],
+        "spite": ["3T"],
+        "splash": ["3L1", "3S0"],
+        "substitute": ["3M", "3S1"],
+        "sunnyday": ["3M"],
+        "swagger": ["3M"],
+        "swordsdance": ["3M"],
+        "takedown": ["3M"],
+        "taunt": ["3M"],
+        "thief": ["3M"],
+        "thunder": ["3M"],
+        "thunderbolt": ["3M"],
+        "thunderwave": ["3M"],
+        "toxic": ["3M"],
+        "trick": ["3T", "3S2"],
+        "willowisp": ["3M"]
+    }
+}
 };

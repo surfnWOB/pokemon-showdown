@@ -25,19 +25,6 @@ shadymove: {
 	},
 },
 
-disguise: {
-	inherit: true,
-	gen: 3,
-	onDamagePriority: 1,
-	onDamage(damage, target, source, effect) {
-		if (effect?.effectType !== 'Move' || this.effectState.busted) return;
-
-		this.add('-activate', target, 'ability: Disguise');
-		this.effectState.busted = true;
-		return 0;
-	},
-},
-
 dragoncurse: {
 	name: "Dragon Curse",
 	gen: 3,
@@ -93,6 +80,16 @@ deltaprotection: {
 		if (isDelta(source)) {
 			return this.chainModify([4, 10]);
 		}
+	},
+},
+
+rejuvenator: {
+	name: "Rejuvenator",
+	gen: 3,
+	rating: 3,
+	shortDesc: "Heals 1/4 of its max HP when it switches out.",
+	onSwitchOut(pokemon) {
+		pokemon.heal(pokemon.baseMaxhp / 4);
 	},
 },
 
@@ -223,23 +220,85 @@ shininghorn: {
 	gen: 3,
 	rating: 2,
 	onTryHit(target, source, move) {
-		const holderSide = target.side.foe;
-		if (holderSide.pokemon.filter(ally => !ally.fainted).length !== 1) return;
+		if (!source || source === target || move.category === 'Status') return;
 
-		const baseSpecies = target.species.baseSpecies;
+		
+		if (target.side.pokemon.filter(ally => !ally.fainted).length !== 1) return;
+
+		
+		const attacker = this.dex.species.get(source.species.baseSpecies);
 		const fossils = [
 			"Aerodactyl", "Omanyte", "Omastar", "Kabuto", "Kabutops",
-			"Lileep", "Cradily", "Anorith", "Armaldo", 
+			"Lileep", "Cradily", "Anorith", "Armaldo",
 		];
-		if (target.ability === 'Shining Horn') return;
-		if (fossils.includes(baseSpecies)) return;
 
-		// Only affect single-stage Pokémon and the first Pokémon in an evolution line.
-		if (this.dex.species.get(baseSpecies).prevo) return;
-if (this.dex.species.get(baseSpecies).prevo) {
-			this.add("-immune", target,'ability: Shining Horn');
-			return null;
-		}
+		if (target.ability === 'Shining Horn') return;
+
+		if (fossils.includes(attacker.name) || attacker.prevo) return;
+
+		this.add('-immune', target, '[from] ability: Shining Horn');
+		return null;
+	},
+},
+
+
+disguise: {
+	inherit: true,
+		onDamagePriority: 1,
+		onDamage(damage, target, source, effect) {
+			if (effect?.effectType === 'Move' && ['mimikyu', 'mimikyutotem', "mimikyudelta"].includes(target.species.id)) {
+				this.add('-activate', target, 'ability: Disguise');
+				this.effectState.busted = true;
+				return 0;
+			}
+		},
+		onCriticalHit(target, source, move) {
+			if (!target) return;
+			if (!['mimikyu', 'mimikyutotem', "mimikyudelta"].includes(target.species.id)) {
+				return;
+			}
+			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] && !(move.infiltrates && this.gen >= 3);
+			if (hitSub) return;
+
+			if (!target.runImmunity(move)) return;
+			return false;
+		},
+		onEffectiveness(typeMod, target, type, move) {
+			if (!target || move.category === 'Status') return;
+			if (!['mimikyu', 'mimikyutotem', "mimikyudelta"].includes(target.species.id)) {
+				return;
+			}
+
+			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] && !(move.infiltrates && this.gen >= 3);
+			if (hitSub) return;
+
+			if (!target.runImmunity(move)) return;
+			return 0;
+		},
+		onUpdate(pokemon) {
+			if (['mimikyu', 'mimikyutotem', "mimikyudelta"].includes(pokemon.species.id) && this.effectState.busted) {
+				const speciesid = pokemon.species.id === 'mimikyutotem' ? 'Mimikyu-Busted-Totem' : pokemon.species.id === 'mimikyudelta' ? 'Mimikyu-Busted-Delta' :
+	'Mimikyu-Busted';
+				pokemon.formeChange(speciesid, this.effect, true);
+				
+			}
+		},
+		flags: {
+			failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1,
+			breakable: 1, notransform: 1,
+		},
+		name: "Disguise",
+		rating: 3.5,
+		num: 209,
+		gen: 3,
+	},
+deltablock: {
+	name: "Delta Block",
+	gen: 3,
+	rating: 2,
+	shortDesc: "While this Pokémon is active, opposing Pokémon can't change the weather.",
+	onFoeSetWeather() {
+		return false;
 	},
 },
 solidshell: {
@@ -333,11 +392,7 @@ onSourceModifyDamage(damage, source) {
 		
 			return this.chainModify(0.9);
 		
-	},
-
-
-}
-
+	},}
 
 };
 

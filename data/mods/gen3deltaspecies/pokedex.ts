@@ -144,6 +144,80 @@ export const Pokedex: { [k: string]: AnyObject } = {
 		],
 		gen: 3,
 	},
+	charmanderdeltadark: {
+		num: 4,
+		name: "Charmander-delta-Dark",
+		baseSpecies: "Charmander",
+		forme: "Delta",
+		types: [
+			"Dark",
+		],
+		spriteid: "charmander",
+		genderRatio: {
+			M: 0.875,
+			F: 0.125,
+		},
+		baseStats: {
+			hp: 39,
+			atk: 52,
+			def: 43,
+			spa: 60,
+			spd: 50,
+			spe: 65,
+		},
+		abilities: {
+			0: "Blaze",
+		},
+		heightm: 0.6,
+		weightkg: 8.5,
+		color: "Red",
+		evos: [
+			"Charmeleon",
+		],
+		eggGroups: [
+			"Monster",
+			"Dragon",
+		],
+		gen: 3,
+	},
+	charmeleondeltadark: {
+		num: 5,
+		name: "Charmeleon-delta-Dark",
+		baseSpecies: "Charmeleon",
+		forme: "Delta",
+		types: [
+			"Dark",
+		],
+		spriteid: "charmeleon",
+		genderRatio: {
+			M: 0.875,
+			F: 0.125,
+		},
+		baseStats: {
+			hp: 58,
+			atk: 64,
+			def: 58,
+			spa: 80,
+			spd: 65,
+			spe: 80,
+		},
+		abilities: {
+			0: "Blaze",
+		},
+		heightm: 1.1,
+		weightkg: 19,
+		color: "Red",
+		prevo: "Charmander",
+		evoLevel: 16,
+		evos: [
+			"Charizard",
+		],
+		eggGroups: [
+			"Monster",
+			"Dragon",
+		],
+		gen: 3,
+	},
 	charizarddeltadark: {
 		num: 6,
 		name: "Charizard-delta-Dark",
@@ -1000,8 +1074,7 @@ export const Pokedex: { [k: string]: AnyObject } = {
 			spe: 85,
 		},
 		abilities: {
-			0: "Swift Swim",
-			1: "Cloud Nine",
+			0: "Delta Block"
 		},
 		heightm: 1.7,
 		weightkg: 76.6,
@@ -2867,8 +2940,8 @@ export const Pokedex: { [k: string]: AnyObject } = {
 			spe: 60,
 		},
 		abilities: {
-			0: "Static",
-			1: "Lightning Rod",
+			0: "Rejuvenator",
+			
 		},
 		heightm: 0.3,
 		weightkg: 2,
@@ -3532,7 +3605,7 @@ export const Pokedex: { [k: string]: AnyObject } = {
 			spe: 65,
 		},
 		abilities: {
-			0: "Oblivious",
+			0: "Rejuvenator",
 		},
 		heightm: 0.4,
 		weightkg: 6,
@@ -3568,8 +3641,7 @@ export const Pokedex: { [k: string]: AnyObject } = {
 			spe: 95,
 		},
 		abilities: {
-			0: "Static",
-			1: "Vital Spirit",
+			0: "Rejuvenator"
 		},
 		heightm: 0.6,
 		weightkg: 23.5,
@@ -5547,14 +5619,14 @@ camerupt: {
 		],
 		gen: 3,
 	},
-mimikyubusted: {
+mimikyubusteddelta: {
 		num: 778,
-		name: "Mimikyu-Busted",
+		name: "Mimikyu-Busted-Delta",
 		baseSpecies: "Mimikyu",
 		forme: "Busted",
 		types: [
+			"Water",
 			"Ghost",
-			"Normal",
 		],
 		baseStats: {
 			hp: 55,
@@ -5574,7 +5646,7 @@ mimikyubusted: {
 			"Amorphous",
 		],
 		requiredAbility: "Disguise",
-		battleOnly: "Mimikyu",
+		battleOnly: "Mimikyu-delta",
 	}
 
 };
