@@ -46,6 +46,7 @@ export interface EventMethods {
 		this: Battle, damage: number, target: Pokemon, source: Pokemon, effect: Effect
 	) => number | boolean | null | void;
 	onDeductPP?: (this: Battle, target: Pokemon, source: Pokemon) => number | void;
+	onRestorePP?: (this: Battle, target: Pokemon, source: Pokemon, effect: Effect) => void;
 	onDisableMove?: (this: Battle, pokemon: Pokemon) => void;
 	onDragOut?: (this: Battle, pokemon: Pokemon, source?: Pokemon, move?: ActiveMove) => void;
 	onEatItem?: (this: Battle, item: Item, pokemon: Pokemon, source?: Pokemon, effect?: Effect) => void;
@@ -154,6 +155,7 @@ export interface EventMethods {
 		this: Battle, damage: number, target: Pokemon, source: Pokemon, effect: Effect
 	) => number | boolean | null | void;
 	onFoeDeductPP?: (this: Battle, target: Pokemon, source: Pokemon) => number | void;
+	onFoeRestorePP?: (this: Battle, target: Pokemon, source: Pokemon, effect: Effect) => void;
 	onFoeDisableMove?: (this: Battle, pokemon: Pokemon) => void;
 	onFoeDragOut?: (this: Battle, pokemon: Pokemon, source?: Pokemon, move?: ActiveMove) => void;
 	onFoeEatItem?: (this: Battle, item: Item, pokemon: Pokemon) => void;
