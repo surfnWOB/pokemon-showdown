@@ -2,7 +2,7 @@
 
 const assert = require('../../assert');
 const common = require('../../common');
-const { Dex } = require('../../../dist/sim');
+const { Battle, Dex } = require('../../../dist/sim');
 
 describe('[Gen 3] ADV ES V4', () => {
 	let battle;
@@ -67,6 +67,31 @@ describe('[Gen 3] ADV ES V4', () => {
 		target.hp -= 50;
 		battle.heal(25, target, target, battle.dex.items.get('leftovers'));
 		assert.equal(critical(target), false);
+	});
+
+	// The practice bots search on copied battles, so the copy must keep the crit rules.
+	it('keeps the critical-hit rules in a copied battle', () => {
+		function copy() {
+			const original = battle;
+			battle = Battle.fromJSON(JSON.stringify(original));
+			battle.restart(original.send);
+			original.destroy();
+			return battle.p2.active[0];
+		}
+
+		create('gen3adves', 'Merciless');
+		let target = copy();
+		assert.equal(critical(target), false);
+		target.status = 'psn';
+		assert.equal(critical(target), true);
+		target.status = '';
+
+		battle.makeChoices('move splash', 'move recover');
+		target = copy();
+		assert.equal(critical(target), true);
+		battle.makeChoices('move splash', 'switch 2');
+		battle.makeChoices('move splash', 'switch 2');
+		assert.equal(critical(battle.p2.active[0]), false);
 	});
 
 	it('permits guaranteed crits without boosts or healing', () => {

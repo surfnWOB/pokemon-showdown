@@ -619,7 +619,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: "Gen 3 OU with selected random effects removed or reduced. Some randomness remains.",
 		mod: 'gen3rngless',
 		searchShow: false,
-		ruleset: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod'],
+		ruleset: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod', 'Conditional Crits Mod'],
 		banlist: [
 			'Uber', 'Soundproof + Baton Pass', 'Smeargle + Ingrain', 'Assist',
 			'Baton Pass + Block', 'Baton Pass + Mean Look', 'Baton Pass + Spider Web',
@@ -633,7 +633,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		mod: 'gen3es',
 		// surfnWOB fork: laddered on the side server (practice bots search gen3adves, 2026-10-21).
 		searchShow: true,
-		ruleset: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod'],
+		ruleset: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod', 'Conditional Crits Mod'],
 		banlist: ['Uber', 'Soundproof + Baton Pass', 'Smeargle + Ingrain', 'Sand Veil + Sand Stream', 'Assist', 'Baton Pass + Block', 'Baton Pass + Mean Look', 'Baton Pass + Spider Web', 'Swagger', 'Quick Claw', 'Confuse Ray', 'Teeter Dance', 'Dynamic Punch', 'Sand-Attack', 'Focus Band', 'Flash', 'Mud Slap', 'Smokescreen', 'Kinesis', 'Agility + Baton Pass', 'Speed Boost + Baton Pass', 'Dragon Dance + Baton Pass', 'Silver Wind + Baton Pass', 'Ancientpower + Baton Pass'],
 		onValidateSet(set) {
 			if (!set.moves.map(this.toID).includes('extremespeed' as ID)) {

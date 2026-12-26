@@ -21,6 +21,43 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		],
 		// timer: {starting: 60 * 60, grace: 0, addPerTurn: 10, maxPerTurn: 100, timeoutAutoChoose: true},
 	},
+	conditionalcritsmod: {
+		// Used by the gen3es and gen3rngless mods. This is a rule instead of Battle#onEvent
+		// handlers because a battle with onEvent handlers can't be serialized, and the bots
+		// serialize the battle to search it.
+		effectType: 'Rule',
+		name: "Conditional Crits Mod",
+		desc: "Critical hits only happen against a target that has raised Defense or Special Defense, or that used a healing move since switching in. Guaranteed critical hits are unaffected.",
+		onBeforeSwitchIn(pokemon) {
+			pokemon.m.usedHealingMove = false;
+		},
+		onModifyCritRatioPriority: -100,
+		onModifyCritRatio(critRatio, source, target, move) {
+			if (
+				source.hasAbility('merciless') &&
+				target &&
+				['psn', 'tox'].includes(target.status) &&
+				move.willCrit !== false
+			) {
+				move.willCrit = true;
+			}
+		},
+		onTryMove(pokemon, target, move) {
+			if (move.category === 'Status' && move.flags.heal) {
+				pokemon.m.usedHealingMove = true;
+			}
+		},
+		onCriticalHit(target, source, move) {
+			if (move.willCrit) return;
+
+			const eligible =
+				target.boosts.def > 0 ||
+				target.boosts.spd > 0 ||
+				target.m.usedHealingMove;
+
+			if (!eligible) return false;
+		},
+	},
 	tiershiftmod: {
 		// Without this override gen3 would inherit gen8's Tier Shift table (UU +10 …
 		// PU +40). We pin a UUBL +5 / UU +10 / RU +15 / NU +20 / PU +30 / ZU +35 /
